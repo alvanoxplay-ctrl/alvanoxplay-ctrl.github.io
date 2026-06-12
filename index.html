@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALVANOX — Intelligence, Engineered | AI, Games, Apps & Tools</title>
+<meta name="description" content="ALVANOX is an AI-powered technology company building intelligent AI systems, immersive games, mobile apps, and productivity tools. Founded by Vansh Saini.">
+<meta name="keywords" content="ALVANOX, Alvanox AI, Vansh Saini, AI company, artificial intelligence, games, mobile apps, AI tools">
+<meta name="author" content="Vansh Saini — ALVANOX">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #050508; --deep: #0c0c14; --panel: #111120; --border: #1e1e35;
+    --accent: #6c5ce7; --accent2: #00cec9; --plasma: #a29bfe; --neon: #fd79a8;
+    --text: #e8e8f0; --muted: #7c7c9a; --white: #ffffff; --gold: #ffeaa7;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Space Grotesk', sans-serif; background: var(--void); color: var(--text); overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; backdrop-filter: blur(20px); background: rgba(5,5,8,0.85); border-bottom: 1px solid var(--border); }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--white); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { background: var(--accent); color: var(--white) !important; padding: 9px 22px; border-radius: 6px; font-weight: 600 !important; }
+  #hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 24px 80px; position: relative; overflow: hidden; }
+  .hero-glow { position: absolute; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(108,92,231,0.18) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; animation: pulse 6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.6; } 50% { transform: translate(-50%,-50%) scale(1.15); opacity: 1; } }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(108,92,231,0.12); border: 1px solid rgba(108,92,231,0.35); border-radius: 100px; padding: 6px 16px; font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; color: var(--plasma); margin-bottom: 32px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 8px var(--accent2); animation: blink 1.5s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.5rem, 8vw, 7rem); line-height: 1.0; letter-spacing: -0.04em; color: var(--white); margin-bottom: 24px; }
+  h1 .gradient-text { background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--plasma) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-sub { font-size: clamp(0.95rem, 2vw, 1.25rem); color: var(--muted); max-width: 580px; line-height: 1.7; margin-bottom: 48px; }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary { background: var(--accent); color: var(--white); padding: 14px 32px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: all 0.25s; box-shadow: 0 0 30px rgba(108,92,231,0.4); }
+  .btn-outline { background: transparent; color: var(--text); padding: 14px 32px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-decoration: none; border: 1px solid var(--border); cursor: pointer; transition: all 0.25s; }
+  .stats-bar { display: grid; grid-template-columns: 1fr 1fr; margin-top: 48px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); overflow: hidden; max-width: 860px; width: 100%; }
+  .stat-item { padding: 24px 20px; text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .stat-item:nth-child(2) { border-right: none; }
+  .stat-item:nth-child(3) { border-bottom: none; }
+  .stat-item:nth-child(4) { border-right: none; border-bottom: none; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--white); display: block; }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; display: block; }
+  section { padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent2); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px; display: block; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.03em; color: var(--white); margin-bottom: 16px; line-height: 1.1; }
+  .section-desc { font-size: 1rem; color: var(--muted); max-width: 560px; line-height: 1.7; margin-bottom: 48px; }
+  #products { border-top: 1px solid var(--border); }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .product-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 28px; position: relative; overflow: hidden; transition: transform 0.3s, border-color 0.3s; }
+  .product-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+  .product-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; }
+  .product-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+  .product-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+  .tag { display: inline-block; margin-top: 14px; padding: 4px 12px; border-radius: 100px; font-size: 0.68rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; text-transform: uppercase; }
+  .tag-ai { background: rgba(108,92,231,0.15); color: var(--plasma); border: 1px solid rgba(108,92,231,0.3); }
+  .tag-game { background: rgba(253,121,168,0.12); color: var(--neon); border: 1px solid rgba(253,121,168,0.3); }
+  .tag-app { background: rgba(0,206,201,0.12); color: var(--accent2); border: 1px solid rgba(0,206,201,0.3); }
+  .tag-tool { background: rgba(255,234,167,0.1); color: var(--gold); border: 1px solid rgba(255,234,167,0.25); }
+  .projects-section { max-width: 1200px; margin: 0 auto; padding: 80px 24px; border-top: 1px solid var(--border); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .project-card { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); background: var(--panel); transition: transform 0.3s; }
+  .project-card:hover { transform: translateY(-4px); }
+  .project-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+  .project-thumb-1 { background: linear-gradient(135deg, #1a0533, #3d1478); }
+  .project-thumb-2 { background: linear-gradient(135deg, #001f3f, #005073); }
+  .project-thumb-3 { background: linear-gradient(135deg, #1f001f, #5c1a5c); }
+  .project-thumb-4 { background: linear-gradient(135deg, #001a1a, #004040); }
+  .project-thumb-5 { background: linear-gradient(135deg, #1a1000, #4a3000); }
+  .project-thumb-6 { background: linear-gradient(135deg, #100018, #300050); }
+  .project-body { padding: 22px; }
+  .project-body h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .project-body p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+  .project-meta { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  #premium { border-top: 1px solid var(--border); }
+  .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .plan-card { border-radius: 20px; padding: 32px; border: 1px solid var(--border); background: var(--panel); position: relative; transition: transform 0.3s; }
+  .plan-card.featured { border-color: var(--accent); background: linear-gradient(145deg, rgba(108,92,231,0.1), var(--panel)); box-shadow: 0 0 60px rgba(108,92,231,0.2); }
+  .plan-card.featured::before { content: 'MOST POPULAR'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--white); font-size: 0.65rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em; padding: 4px 16px; border-radius: 100px; white-space: nowrap; }
+  .plan-name { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+  .plan-price { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: var(--white); letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+  .plan-price sup { font-size: 1.2rem; vertical-align: super; color: var(--muted); }
+  .plan-price sub { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+  .plan-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; line-height: 1.5; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 28px; }
+  .plan-features li { font-size: 0.86rem; color: var(--text); display: flex; gap: 10px; align-items: flex-start; }
+  .plan-features li::before { content: '✓'; color: var(--accent2); font-weight: 700; flex-shrink: 0; }
+  .plan-features li.no::before { content: '×'; color: var(--muted); }
+  .plan-features li.no { color: var(--muted); }
+  .plan-btn { display: block; width: 100%; padding: 13px; border-radius: 10px; text-align: center; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.25s; }
+  .plan-btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .plan-btn-fill { background: var(--accent); border: none; color: var(--white); box-shadow: 0 0 24px rgba(108,92,231,0.4); }
+  #users { border-top: 1px solid var(--border); background: linear-gradient(135deg, var(--void), rgba(108,92,231,0.04), var(--void)); padding: 80px 24px; text-align: center; }
+  .users-inner { max-width: 1200px; margin: 0 auto; }
+  .counter-row { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 48px; }
+  .counter-num { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; letter-spacing: -0.04em; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; }
+  .counter-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+  #contact { border-top: 1px solid var(--border); padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact-info h2 { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; color: var(--white); margin-bottom: 16px; }
+  .contact-info p { font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 36px; }
+  .contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .contact-detail-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(108,92,231,0.12); border: 1px solid rgba(108,92,231,0.25); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .contact-detail span { font-size: 0.88rem; color: var(--muted); }
+  .contact-detail strong { display: block; font-size: 0.93rem; color: var(--text); }
+  .contact-form { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 36px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.75rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; background: var(--deep); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 12px 16px; font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s; resize: vertical; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group select option { background: var(--deep); }
+  textarea { min-height: 110px; }
+  .form-submit { width: 100%; padding: 14px; background: var(--accent); border: none; border-radius: 10px; color: var(--white); font-size: 0.95rem; font-weight: 600; font-family: 'Space Grotesk', sans-serif; cursor: pointer; transition: all 0.25s; }
+  .founder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  footer { border-top: 1px solid var(--border); padding: 48px 24px; text-align: center; }
+  .footer-logo { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--white); margin-bottom: 12px; }
+  .footer-logo span { color: var(--accent); }
+  .footer-tagline { font-size: 0.88rem; color: var(--muted); margin-bottom: 32px; }
+  .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+  .footer-links a { font-size: 0.83rem; color: var(--muted); text-decoration: none; }
+  .footer-copy { font-size: 0.75rem; color: #444460; font-family: 'JetBrains Mono', monospace; }
+  .ticker-wrapper { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 0; background: var(--deep); margin-top: 64px; }
+  .ticker-track { display: flex; gap: 60px; animation: ticker 30s linear infinite; white-space: nowrap; width: max-content; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker-item { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .ticker-item span { color: var(--accent2); margin-right: 8px; }
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) {
+    nav { padding: 14px 16px; }
+    .nav-links { display: none; }
+    #hero { padding: 80px 16px 50px; }
+    h1 { font-size: 2.4rem !important; }
+    .contact-grid, .founder-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
+    .plans-grid { grid-template-columns: 1fr; }
+    .counter-row { gap: 24px; }
+    .footer-links { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#hero" class="logo">ALVAN<span>OX</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#premium">Pricing</a></li>
+    <li><a href="#users">Community</a></li>
+    <li><a href="#founder">Founder</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+<div class="ticker-wrapper">
+  <div class="ticker-track">
+    <span class="ticker-item"><span>✦</span> AI Models</span>
+    <span class="ticker-item"><span>✦</span> Game Engine</span>
+    <span class="ticker-item"><span>✦</span> Smart Tools</span>
+    <span class="ticker-item"><span>✦</span> Mobile Apps</span>
+    <span class="ticker-item"><span>✦</span> Neural Networks</span>
+    <span class="ticker-item"><span>✦</span> Deep Learning</span>
+    <span class="ticker-item"><span>✦</span> Generative AI</span>
+    <span class="ticker-item"><span>✦</span> AI Models</span>
+    <span class="ticker-item"><span>✦</span> Game Engine</span>
+    <span class="ticker-item"><span>✦</span> Smart Tools</span>
+    <span class="ticker-item"><span>✦</span> Mobile Apps</span>
+  </div>
+</div>
+<div id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">Powered by Artificial Intelligence</div>
+  <h1>We Build the<br><span class="gradient-text">Intelligent Future</span></h1>
+  <p class="hero-sub">ALVANOX engineers AI systems, immersive games, powerful apps, and precision tools — everything your vision needs to come to life.</p>
+  <div class="hero-buttons">
+    <a href="#products" class="btn-primary">Explore Products</a>
+    <a href="#contact" class="btn-outline">Talk to Us</a>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item"><span class="stat-num">47<span>K+</span></span><span class="stat-label">Active Users</span></div>
+    <div class="stat-item"><span class="stat-num">12<span>+</span></span><span class="stat-label">AI Products</span></div>
+    <div class="stat-item"><span class="stat-num">99<span>%</span></span><span class="stat-label">Uptime SLA</span></div>
+    <div class="stat-item"><span class="stat-num">6<span>+</span></span><span class="stat-label">Years Building</span></div>
+  </div>
+</div>
+<section id="products" class="fade-up">
+  <span class="section-eyebrow">// what we build</span>
+  <h2 class="section-title">Products That Think, Play & Perform</h2>
+  <p class="section-desc">From intelligent AI systems to addictive games and indispensable tools — ALVANOX ships products that actually work.</p>
+  <div class="products-grid">
+    <div class="product-card"><div class="product-icon" style="background:rgba(108,92,231,0.15);">🤖</div><h3>AlvanAI Core</h3><p>A powerful multi-modal AI engine capable of language, vision, and reasoning tasks.</p><span class="tag tag-ai">AI Engine</span></div>
+    <div class="product-card"><div class="product-icon" style="background:rgba(253,121,168,0.15);">🎮</div><h3>NexaPlay</h3><p>AI-powered game studio platform with procedural worlds and adaptive enemies.</p><span class="tag tag-game">Game Platform</span></div>
+    <div class="product-card"><div class="product-icon" style="background:rgba(0,206,201,0.15);">📱</div><h3>FlowApp Builder</h3><p>Build full-stack mobile apps with AI suggestions and one-click deploy.</p><span class="tag tag-app">App Builder</span></div>
+    <div class="product-card"><div class="product-icon" style="background:rgba(255,234,167,0.1);">⚡</div><h3>SmartTools Suite</h3><p>30+ AI-powered productivity tools in one dashboard.</p><span class="tag tag-tool">Productivity</span></div>
+    <div class="product-card"><div class="product-icon" style="background:rgba(108,92,231,0.15);">🧠</div><h3>AlvanChat</h3><p>Enterprise-grade conversational AI for any website or app.</p><span class="tag tag-ai">Conversational AI</span></div>
+    <div class="product-card"><div class="product-icon" style="background:rgba(253,121,168,0.15);">🎯</div><h3>PixelForge</h3><p>AI-assisted 2D/3D game asset generator. Describe a world, get assets in 30 seconds.</p><span class="tag tag-game">Asset AI</span></div>
+    <div class="product-card"><div class="product-icon" style="background:rgba(0,206,201,0.15);">📊</div><h3>DataSense</h3><p>Upload any dataset and get instant AI-generated insights and charts.</p><span class="tag tag-app">Analytics</span></div>
+    <div class="product-card"><div class="product-icon" style="background:rgba(255,234,167,0.1);">🔧</div><h3>DevKit AI</h3><p>Developer toolkit with AI code completion and automated testing.</p><span class="tag tag-tool">Dev Tools</span></div>
+  </div>
+</section>
+<div class="projects-section fade-up">
+  <span class="section-eyebrow">// our work</span>
+  <h2 class="section-title">Projects We've Shipped</h2>
+  <p class="section-desc">Real products, real users, real impact.</p>
+  <div class="projects-grid">
+    <div class="project-card"><div class="project-thumb project-thumb-1">🤖</div><div class="project-body"><h3>Cosmos AI — LLM Platform</h3><p>A proprietary large language model trained on 180B tokens.</p><div class="project-meta"><span class="tag tag-ai">LLM</span></div></div></div>
+    <div class="project-card"><div class="project-thumb project-thumb-2">🌊</div><div class="project-body"><h3>OceanQuest — Survival Game</h3><p>Open-world survival game with fully AI-generated ocean ecosystems.</p><div class="project-meta"><span class="tag tag-game">PC / Mobile</span></div></div></div>
+    <div class="project-card"><div class="project-thumb project-thumb-3">💊</div><div class="project-body"><h3>MediSense — Health App</h3><p>AI-powered health monitoring app connecting patients with specialists.</p><div class="project-meta"><span class="tag tag-app">Health Tech</span></div></div></div>
+    <div class="project-card"><div class="project-thumb project-thumb-4">🔒</div><div class="project-body"><h3>ShieldGuard — Cybersecurity</h3><p>Real-time threat detection used by 200+ enterprises.</p><div class="project-meta"><span class="tag tag-tool">Security</span></div></div></div>
+    <div class="project-card"><div class="project-thumb project-thumb-5">🏙️</div><div class="project-body"><h3>CityBuilder Pro — Strategy Game</h3><p>City simulation where an AI mayor co-plays with you.</p><div class="project-meta"><span class="tag tag-game">Strategy</span></div></div></div>
+    <div class="project-card"><div class="project-thumb project-thumb-6">📚</div><div class="project-body"><h3>LearnPath — EdTech Platform</h3><p>Adaptive AI tutoring with custom learning paths per student.</p><div class="project-meta"><span class="tag tag-app">EdTech</span></div></div></div>
+  </div>
+</div>
+<section id="premium" class="fade-up">
+  <span class="section-eyebrow">// pricing</span>
+  <h2 class="section-title">Choose Your Plan</h2>
+  <p class="section-desc">Start free. Scale when you're ready.</p>
+  <div class="plans-grid">
+    <div class="plan-card"><div class="plan-name">Starter</div><div class="plan-price"><sup>$</sup>0<sub>/mo</sub></div><div class="plan-desc">Perfect for individuals exploring AI.</div><ul class="plan-features"><li>AlvanAI Core (100 req/day)</li><li>1 App with FlowApp Builder</li><li>SmartTools (5 tools)</li><li>Community support</li><li class="no">AlvanChat embed</li><li class="no">Priority compute</li></ul><a href="#contact" class="plan-btn plan-btn-outline">Get Started Free</a></div>
+    <div class="plan-card featured"><div class="plan-name">Pro</div><div class="plan-price"><sup>$</sup>49<sub>/mo</sub></div><div class="plan-desc">For serious builders shipping real products.</div><ul class="plan-features"><li>AlvanAI Core (unlimited)</li><li>10 Apps with FlowApp Builder</li><li>Full SmartTools Suite (30+)</li><li>AlvanChat embed (3 sites)</li><li>DataSense analytics</li><li>Priority compute + GPU boost</li></ul><a href="#contact" class="plan-btn plan-btn-fill">Start Pro Trial</a></div>
+    <div class="plan-card"><div class="plan-name">Enterprise</div><div class="plan-price" style="font-size:2rem;">Custom</div><div class="plan-desc">For teams that need the full stack.</div><ul class="plan-features"><li>Everything in Pro</li><li>Unlimited apps & embeds</li><li>Dedicated AI cluster</li><li>Custom model fine-tuning</li><li>SLA 99.99% uptime</li><li>24/7 dedicated support</li></ul><a href="#contact" class="plan-btn plan-btn-outline">Contact Sales</a></div>
+  </div>
+</section>
+<div id="users" class="fade-up">
+  <div class="users-inner">
+    <span class="section-eyebrow">// community</span>
+    <h2 class="section-title">Builders Around the World Use ALVANOX</h2>
+    <div class="counter-row">
+      <div class="counter-item"><span class="counter-num" data-target="47200">0</span><div class="counter-label">Active Users</div></div>
+      <div class="counter-item"><span class="counter-num" data-target="3100">0</span><div class="counter-label">Apps Built</div></div>
+      <div class="counter-item"><span class="counter-num" data-target="820">0</span><div class="counter-label">Enterprise Clients</div></div>
+      <div class="counter-item"><span class="counter-num" data-target="58">0</span><div class="counter-label">Countries</div></div>
+    </div>
+  </div>
+</div>
+<section id="contact" class="fade-up">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <span class="section-eyebrow">// get in touch</span>
+      <h2>Let's Build Something Extraordinary</h2>
+      <p>Have a project in mind? We'd love to hear from you.</p>
+      <div class="contact-detail"><div class="contact-detail-icon">📧</div><div><strong>alvanox.play@gmail.com</strong><span>General inquiries & partnerships</span></div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">💼</div><div><strong>alvanox.play@gmail.com</strong><span>Enterprise sales & custom builds</span></div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">🐛</div><div><strong>alvanox.play@gmail.com</strong><span>Technical support & bug reports</span></div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">📍</div><div><strong>San Francisco, CA (HQ)</strong><span>+ London · Singapore · Dubai</span></div></div>
+    </div>
+    <div class="contact-form">
+      <h3 style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:8px;">Send a Message</h3>
+      <p style="font-size:0.83rem;color:var(--muted);margin-bottom:24px;">We reply within 24 hours.</p>
+      <div class="form-group"><label>Your Name</label><input type="text" placeholder="Jane Smith"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="jane@company.com"></div>
+      <div class="form-group"><label>Inquiry Type</label><select><option>General Inquiry</option><option>Product Demo</option><option>Enterprise Sales</option><option>Partnership</option><option>Technical Support</option></select></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your project..."></textarea></div>
+      <button class="form-submit" onclick="this.textContent='✓ Sent!';this.style.background='var(--accent2)';setTimeout(()=>{this.textContent='Send Message →';this.style.background='';},3000)">Send Message →</button>
+    </div>
+  </div>
+</section>
+<section id="founder" style="border-top:1px solid var(--border);padding:80px 24px;max-width:1200px;margin:0 auto;" class="fade-up">
+  <span class="section-eyebrow">// meet the founder</span>
+  <div class="founder-grid">
+    <div>
+      <div style="border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:0 0 60px rgba(108,92,231,0.2);position:relative;">
+        <img src="founder.jpg" alt="Vansh Saini" style="width:100%;display:block;object-fit:cover;aspect-ratio:1/1;">
+      </div>
+      <div style="text-align:center;margin-top:16px;background:var(--accent);color:white;padding:8px 24px;border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;display:inline-block;margin-left:50%;transform:translateX(-50%);">Founder & CEO</div>
+    </div>
+    <div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:var(--white);margin-bottom:16px;">Vansh Saini</h2>
+      <p style="font-size:1rem;color:var(--muted);line-height:1.75;margin-bottom:20px;">Vansh is the visionary behind ALVANOX — a builder at heart who believes AI should empower everyone. With a background spanning game development, mobile apps, and machine learning, he founded ALVANOX to create tools that are both intelligent and human.</p>
+      <p style="font-size:0.93rem;color:#9b9bba;line-height:1.7;margin-bottom:32px;border-left:3px solid var(--accent);padding-left:18px;font-style:italic;">"We don't just build products — we build the future. Every line of code at ALVANOX is written with one goal: make people's lives better through technology."</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 20px;text-align:center;"><div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--white);">6+</div><div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Years Building</div></div>
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 20px;text-align:center;"><div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--white);">12+</div><div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Products Shipped</div></div>
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 20px;text-align:center;"><div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--white);">47K+</div><div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Users Reached</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="footer-logo">ALVAN<span>OX</span></div>
+    <div class="footer-tagline">Intelligence, Engineered. — Building AI that matters since 2019.</div>
+    <div class="footer-links">
+      <a href="#products">Products</a><a href="#projects">Projects</a>
+      <a href="#premium">Pricing</a><a href="#users">Community</a>
+      <a href="#founder">Founder</a><a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 ALVANOX Technologies Inc. — All rights reserved.</div>
+  </div>
+</footer>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);} });
+  }, {threshold:0.1});
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    let current = 0;
+    const step = target / 120;
+    const timer = setInterval(() => {
+      current += step;
+      if(current >= target){current=target;clearInterval(timer);}
+      el.textContent = Math.floor(current).toLocaleString();
+    }, 16);
+  }
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){e.target.querySelectorAll('[data-target]').forEach(animateCounter);counterObserver.unobserve(e.target);} });
+  }, {threshold:0.3});
+  const usersSection = document.getElementById('users');
+  if(usersSection) counterObserver.observe(usersSection);
+</script>
+</body>
+</html>
